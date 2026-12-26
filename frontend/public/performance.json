@@ -1,0 +1,16 @@
+{
+  "runs": 50,
+  "warmup": 3,
+  "system": "Linux x86_64",
+  "python": "3.12.14",
+  "pyca": "50.0.0",
+  "rows": [
+    {
+      "method": "DH-2048",
+      "public_bytes": 256,
+      "shared_bytes": 256,
+      "keygen_ms": 1.12727,
+      "agreement_ms": 1.219644
+    }
+  ]
+}
