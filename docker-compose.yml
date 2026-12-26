@@ -1,0 +1,25 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: kx
+      POSTGRES_DB: kx
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD to a fresh URL-safe value in .env}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kx -d kx"]
+      interval: 4s
+      timeout: 4s
+      retries: 15
+    volumes:
+      - kx_data:/var/lib/postgresql/data
+  lab:
+    build: .
+    ports:
+      - "127.0.0.1:8790:8790"
+    environment:
+      DATABASE_URL: postgresql+psycopg://kx:${POSTGRES_PASSWORD}@postgres:5432/kx
+    depends_on:
+      postgres:
+        condition: service_healthy
+volumes:
+  kx_data:
