@@ -1,0 +1,1 @@
+SQLite on Windows | health, blocked authentication, history, retrieval and report redaction passed. PostgreSQL was not retested.

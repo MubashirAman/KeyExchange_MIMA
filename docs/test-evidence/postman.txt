@@ -1,0 +1,108 @@
+﻿newman
+
+KeyExchange | CSC-252
+
+→ Health
+  GET http://127.0.0.1:18790/api/health [200 OK, 294B, 612ms]
+  √  HTTP 200
+  √  Response contract
+
+→ Run S3 with replacement
+  POST http://127.0.0.1:18790/api/simulations [200 OK, 13.06kB, 868ms]
+  √  HTTP 200
+  √  Response contract
+
+→ History
+  GET http://127.0.0.1:18790/api/simulations?limit=5 [200 OK, 984B, 16ms]
+  √  HTTP 200
+  √  Response contract
+
+→ Retrieve public timeline
+  GET http://127.0.0.1:18790/api/simulations/34f3bc3f-2423-44eb-9fab-74c82c9b3571 [200 OK, 12.99kB, 12ms]
+  √  HTTP 200
+  √  Response contract
+
+→ Download redacted JSON
+  GET http://127.0.0.1:18790/api/report/34f3bc3f-2423-44eb-9fab-74c82c9b3571 [200 OK, 13.07kB, 10ms]
+  √  HTTP 200
+  √  Response contract
+
+→ Generate public share
+  POST http://127.0.0.1:18790/api/keys/generate [200 OK, 840B, 31ms]
+  √  HTTP 200
+  √  Response contract
+
+→ Validate public share
+  POST http://127.0.0.1:18790/api/validate [200 OK, 305B, 172ms]
+  √  HTTP 200
+  √  Response contract
+
+→ Public identity
+  POST http://127.0.0.1:18790/api/keys/generate [200 OK, 391B, 7ms]
+  √  HTTP 200
+  √  Response contract
+
+→ MODP group 14
+  POST http://127.0.0.1:18790/api/exchange/dh [200 OK, 8.32kB, 243ms]
+  √  HTTP 200
+  √  Response contract
+
+→ Local three-role run
+  POST http://127.0.0.1:18790/api/mitm/run [200 OK, 13.17kB, 762ms]
+  √  HTTP 200
+  √  Response contract
+
+→ Signed substitution
+  POST http://127.0.0.1:18790/api/authenticated/run [200 OK, 10.9kB, 31ms]
+  √  HTTP 200
+  √  Response contract
+
+→ GCM delivery
+  POST http://127.0.0.1:18790/api/message/encrypt-demo [200 OK, 8.24kB, 126ms]
+  √  HTTP 200
+  √  Response contract
+
+→ Compare outcomes
+  GET http://127.0.0.1:18790/api/compare?method=DH-2048 [200 OK, 23.27kB, 223ms]
+  √  HTTP 200
+  √  Response contract
+
+→ Unknown method
+  POST http://127.0.0.1:18790/api/simulations [422 Unprocessable Content, 357B, 13ms]
+  √  HTTP 422
+  √  Response contract
+
+→ Bad encoding
+  POST http://127.0.0.1:18790/api/validate [422 Unprocessable Content, 325B, 28ms]
+  √  HTTP 422
+  √  Response contract
+
+→ Oversize text
+  POST http://127.0.0.1:18790/api/simulations [422 Unprocessable Content, 358B, 17ms]
+  √  HTTP 422
+  √  Response contract
+
+→ Missing record
+  GET http://127.0.0.1:18790/api/simulations/00000000-0000-0000-0000-000000000000 [404 Not Found, 299B, 13ms]
+  √  HTTP 404
+  √  Response contract
+
+┌─────────────────────────┬────────────────────┬───────────────────┐
+│                         │           executed │            failed │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│              iterations │                  1 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│                requests │                 17 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│            test-scripts │                 17 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│      prerequest-scripts │                  0 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│              assertions │                 34 │                 0 │
+├─────────────────────────┴────────────────────┴───────────────────┤
+│ total run duration: 4.3s                                         │
+├──────────────────────────────────────────────────────────────────┤
+│ total data received: 102.96kB (approx)                           │
+├──────────────────────────────────────────────────────────────────┤
+│ average response time: 187ms [min: 7ms, max: 868ms, s.d.: 273ms] │
+└──────────────────────────────────────────────────────────────────┘

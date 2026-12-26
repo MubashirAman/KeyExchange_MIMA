@@ -1,0 +1,10 @@
+flowchart TD
+  A[Both public shares, roles, names, suite, salt and challenge] --> T[Build each local transcript]
+  T --> S[Each role signs its own view with Ed25519]
+  S --> V{Both signatures valid on receiver views?}
+  P[Pre-trusted identity keys] --> V
+  V -->|No| X[Abort before derivation or delivery]
+  V -->|Yes| K[Validate peer keys and agree using DH]
+  K --> H[HKDF-SHA256 with salt and context]
+  H --> E[AES-256-GCM with fresh nonce and AAD]
+  E --> O[Verified delivery and matching fingerprints]

@@ -1,0 +1,13 @@
+flowchart LR
+  B[Browser] --> R[React and Tailwind]
+  R -->|Local JSON| A[FastAPI and Pydantic]
+  A --> S[Simulation engine]
+  S --> C[PyCA and hashlib]
+  C -->|Public values and fingerprints| S
+  S -->|Redacted timeline| D[SQLAlchemy and Alembic]
+  D --> P[(PostgreSQL)]
+  D -. Fallback .-> L[(SQLite)]
+  D -->|Commit| A
+  A -->|Ordered steps and live demo text| R
+  R --> O[Playback and result]
+  A -->|Redacted JSON| F[Report]

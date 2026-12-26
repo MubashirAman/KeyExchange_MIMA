@@ -1,0 +1,8 @@
+﻿Intro and timeline ready
+Playback, timing, keyboard and two-link delivery passed
+S1 12 secure
+S3 16 compromised
+S5 13 blocked
+Report privacy, signatures, comparisons, 3 scenarios, guide, history and light theme passed
+Local Swagger operations 12
+[]

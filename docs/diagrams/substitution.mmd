@@ -1,0 +1,13 @@
+flowchart TD
+  A[Alice public share] --> M[Local Mallory role]
+  B[Bob public share] --> M
+  M -->|Replacement for Alice| L[Alice and Mallory agreement]
+  M -->|Replacement for Bob| R[Mallory and Bob agreement]
+  L --> H1[HKDF with salt and context]
+  R --> H2[HKDF with salt and context]
+  H1 --> X[First AES-GCM link]
+  H2 --> Y[Second AES-GCM link]
+  X -->|Verified sample text| T[Read or change sample]
+  T -->|Fresh nonce and second key| Y
+  Y --> O[Bob accepts delivery]
+  O --> D[Different endpoint fingerprints]

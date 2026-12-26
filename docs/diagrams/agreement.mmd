@@ -1,0 +1,15 @@
+flowchart TD
+  G[Diffie-Hellman DH-2048] --> A[Fresh Alice key pair]
+  G --> B[Fresh Bob key pair]
+  A -->|Public A| V[Validate public encodings]
+  B -->|Public B| V
+  V --> L[Alice private input and public B]
+  V --> R[Bob private input and public A]
+  L --> Z[Matching DH outputs]
+  R --> Z
+  Z --> H[HKDF-SHA256 on each side]
+  I[32-byte salt and protocol info] --> H
+  H --> K[Matching 32-byte keys]
+  K --> E[AES-256-GCM]
+  N[Sample text, fresh nonce and AAD] --> E
+  E --> O[Verified delivery and fingerprints]
